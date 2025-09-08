@@ -1,12 +1,12 @@
 const chatMessages = document.getElementById("chat-messages");
 
 // ⚠️ WARNING: Replace with your API key (safe only for local testing!)
-const OPENAI_API_KEY = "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";
+const OPENAI_API_KEY = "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";
 
 function openSection(section) {
   document.getElementById("current").style.display = "none";
   document.getElementById("ai").style.display = "none";
-  document.getElementById(section).style.display = "block";
+  document.getElementById(section).style.display = "block";   
 }
 
 function addMessage(text, sender) {
@@ -25,9 +25,9 @@ async function sendMessage() {
   addMessage(text, "user");
   input.value = "";
 
-  try {
-    const response = await fetch("https://api.openai.com/v1/chat/completions", {
-      method: "POST",
+  try {                                                                                   
+    const response = await fetch("https://api.openai.com/v1/chat/completions", { 
+      method: "POST", 
       headers: {
         "Content-Type": "application/json",
         "Authorization": `Bearer ${OPENAI_API_KEY}`,
@@ -38,10 +38,11 @@ async function sendMessage() {
       }),
     });
 
-    const data = await response.json();
-    const reply = data.choices?.[0]?.message?.content || "⚠️ No reply from AI.";
-    addMessage(reply, "bot");
+    const data = await response.json()
+    const reply = data.choices?.[0]?.message?.content || "⚠️ No reply from AI.";   
+    addMessage(reply, "bot");  
   } catch (err) {
     addMessage("⚠️ Error connecting to OpenAI API.", "bot");
   }
 }
+ 
